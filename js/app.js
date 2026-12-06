@@ -1116,11 +1116,13 @@ function settings() {
       • Dùng "じぶんで えらぶ" để chọn đúng các chữ bé đang học trên lớp tuần này (xem 漢字ドリル của bé).<br>
       • Trên iPad nên dùng Apple Pencil; app tự bỏ qua lòng bàn tay khi bút đang được dùng.
     </div>
+    <div class="set-item mt"><span>💾 バックアップ<span class="vi">Sao lưu tiến độ (để chuyển sang icon まなびの へや hoặc máy khác)</span></span><button class="btn sm" data-act="backup">バックアップ</button></div>
     <div class="set-item mt"><span>きろくを けす<span class="vi">Xoá toàn bộ tiến độ học (không hoàn tác được)</span></span><button class="btn sm" style="color:var(--ng)" data-act="reset">リセット</button></div>
     <p class="muted small">データ: 学年別漢字配当表 (文部科学省) ・ 常用漢字表 ・ 筆順: <a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a> (CC BY-SA 3.0, Ulrich Apel) ・ フォント: Klee One</p>
   </div>`);
   on({
     range: () => rangePicker(settings),
+    backup: () => window.Manabi ? Manabi.backup() : toast('Hãy kết nối mạng rồi thử lại.'),
     sw: key => { st[key] = !st[key]; save(); settings(); },
     ch: a => { const [key, v] = a.split(':'); st[key] = isNaN(+v) ? v : +v; save(); settings(); },
     reset: () => {

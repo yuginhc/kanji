@@ -1,5 +1,5 @@
 // オフラインでも使えるようにするキャッシュ（stale-while-revalidate）
-const CACHE = 'kanji-v4';
+const CACHE = 'kanji-v5';
 const CORE = [
   './', 'index.html', 'css/style.css', 'js/app.js', 'js/data.js', 'js/parts.js', 'manifest.json',
   'icons/icon-152.png', 'icons/icon-167.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
